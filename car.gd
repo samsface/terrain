@@ -32,7 +32,6 @@ func _physics_process(delta: float) -> void:
 	
 	# Adjust height to terrain
 	if get_parent().terrain_map:
-		var y = Utils.srgb_to_linear(get_parent().terrain_map.get_pixel(position.x, position.z).r) * 255.0
+		var y = Utils.srgb_to_linear(get_parent().terrain_map.get_pixel(position.x , position.z ).r) * 255.0
 		position.y = lerp(position.y, y, delta * 20.0)
 		
-	print(velocity.length())

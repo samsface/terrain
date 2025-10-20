@@ -1,15 +1,12 @@
 shader_type particles;
 
 uniform sampler2D texture_terrain : source_color;
-uniform sampler2D tree_map : repeat_disable, filter_linear_mipmap;
-uniform vec2 map_size;
-
+uniform float map_size;
 uniform float rows = 4.0;
 uniform float spacing = 1.0;
 uniform vec2 offset;
 
-
-vec3 get_position(uint index, mat4 emission_transform)
+vec3 get_position(uint index, vec2 emission_transform)
 {
 	vec3 pos = vec3(0.0);
 	pos.z = float(index);
@@ -21,19 +18,16 @@ vec3 get_position(uint index, mat4 emission_transform)
 
 	pos *= spacing;
 
-	pos.x += emission_transform[3].x - mod(emission_transform[3].x, spacing);
-	pos.z += emission_transform[3].z - mod(emission_transform[3].z, spacing);
+	pos.xz += emission_transform;// - mod(emission_transform, spacing);
+	//pos.xz += 512.0;
 
 	return pos;
 }
-
-
 
 float rand(float seed)
 {
     return fract(sin(seed * 12.9898) * 43758.5453);
 }
-
 
 float rand2(vec2 co)
 {
@@ -52,10 +46,23 @@ float hash13(vec3 p) {
 
 void start()
 {
-    vec3 pos = get_position(INDEX, EMISSION_TRANSFORM);
+    vec3 pos = get_position(INDEX, vec2(0.0));
 	
-    float is_road = texture(texture_terrain, pos.xz / map_size).g;
-    float height = texture(texture_terrain, pos.xz / map_size).r;
+	
+	vec2 xx = pos.xz;
+	//xx -= EMISSION_TRANSFORM[3].xz - mod(EMISSION_TRANSFORM[3].xz, spacing);
+	
+	
+	float pixel_size = (1.0 / map_size);
+	float half_pixel_size = pixel_size * 0.5;
+
+	vec2 terrain = texture(texture_terrain, (xx / map_size) + 0.5).rg;
+    float is_road = terrain.g;
+    float height = terrain.r;
+	
+	
+	CUSTOM.x = height;
+
 	
     float hash = rand2(pos.xz);
 	
@@ -75,17 +82,20 @@ void start()
         vec3(0.0,   0.0,   scale)
     );
 
-	TRANSFORM = mat4(rot * scale_mat);
+	//TRANSFORM = mat4(rot * scale_mat);
 
-	pos.x += (rand(hash) - 0.5) * 2.0;
-	pos.z += (rand(hash) - 0.5) * 2.0;
+	//pos.x += (rand(rand(hash)) - 0.5) * 1.0;
+	//pos.z += (rand(hash) - 0.5) * 1.0;
 
 
     TRANSFORM[3].xz = pos.xz;
     TRANSFORM[3].y = height * 255.0;
+
 	
 	float d = distance(pos.xz, EMISSION_TRANSFORM[3].xz);
-	TRANSFORM[3].y -= (d / (spacing * rows * 0.5)) * scale;
+	//TRANSFORM[3].y -= (d / (spacing * rows * 0.5)) * scale;
 		
     TRANSFORM[3].y -= -10000.0 * ceil(is_road);
+	
+	
 }

@@ -9,6 +9,5 @@ frequency = 0.0038
 [resource]
 width = 1024
 height = 1024
-seamless = true
 color_ramp = SubResource("Gradient_ykrsh")
 noise = SubResource("FastNoiseLite_4502q")
