@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://bailr24ocmrjs"]
+
+[ext_resource type="Shader" uid="uid://uby4aqpkifif" path="res://tree.gdshader" id="1_brfkd"]
+[ext_resource type="Script" uid="uid://cmbpqt558p8uf" path="res://tree.gd" id="1_gvmkm"]
+[ext_resource type="ArrayMesh" uid="uid://dwq8dpjr3el8m" path="res://bush.res" id="3_d2g23"]
+[ext_resource type="Script" uid="uid://i2lu1nhyf74g" path="res://multi_mesh_instance_3d.gd" id="4_d2g23"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnvrw"]
+render_priority = 0
+shader = ExtResource("1_brfkd")
+shader_parameter/radius = 5.0
+shader_parameter/instance_scale = 0.15
+shader_parameter/seed_jitter = 1.0
+shader_parameter/global_spin = 0.0
+
+[sub_resource type="MultiMesh" id="MultiMesh_d2g23"]
+transform_format = 1
+instance_count = 1
+mesh = ExtResource("3_d2g23")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[node name="Tree" type="Node3D"]
+script = ExtResource("1_gvmkm")
+
+[node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_nnvrw")
+multimesh = SubResource("MultiMesh_d2g23")
+script = ExtResource("4_d2g23")

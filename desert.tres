@@ -1,7 +1,6 @@
 [gd_resource type="Environment" load_steps=5 format=3 uid="uid://n6mbewvfgnw8"]
 
 [sub_resource type="Gradient" id="Gradient_b0q6j"]
-colors = PackedColorArray(0, 0, 0, 1, 1, 0.874731, 0.866048, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_mhym6"]
 gradient = SubResource("Gradient_b0q6j")
@@ -17,13 +16,11 @@ sky_material = SubResource("ProceduralSkyMaterial_0m0f1")
 background_mode = 2
 sky = SubResource("Sky_b0q6j")
 tonemap_mode = 4
-ssao_enabled = true
-ssil_enabled = true
 sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 1.99
 glow_enabled = true
 fog_enabled = true
 fog_mode = 1
-fog_density = 1.0
 fog_sky_affect = 0.0
 fog_depth_begin = 0.0
 fog_depth_end = 692.9
