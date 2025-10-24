@@ -87,7 +87,7 @@ void fragment()
 
 	vec4 color = texture(texture_albedo, UV);
 	ALBEDO = color.rgb;
-	ALPHA = color.a;
+	ALPHA = round(color.a);
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 
 }

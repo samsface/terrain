@@ -25,7 +25,7 @@ void vertex()
 	//float height_lod = texture(texture_height, uvv, 10.0).r;
 	//height = mix(height, height_lod, distance(UV, vec2(0.5)));
 
-	
+
 	height *= texture_height_amplitude;
 
 	VERTEX.y += height;
