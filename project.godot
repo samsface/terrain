@@ -53,3 +53,7 @@ texture_terrain={
 "type": "sampler2D",
 "value": ""
 }
+texture_terrain_low_detail={
+"type": "sampler2D",
+"value": ""
+}

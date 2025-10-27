@@ -1,0 +1,82 @@
+[gd_resource type="ShaderMaterial" load_steps=18 format=3 uid="uid://cg5yndvlojvqm"]
+
+[ext_resource type="Shader" uid="uid://c6p5ae7i6hr1d" path="res://terrain_2d.gdshader" id="1_pes6j"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4uo0j"]
+seed = 3
+frequency = 0.0007
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a6gra"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_4uo0j")
+
+[sub_resource type="Curve" id="Curve_dwqlq"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.253298, 0), 0.0, 0.0, 0, 0, Vector2(0.343008, 0.480533), 0.0, 0.0, 0, 0, Vector2(0.532982, 0.507172), 0.0, 0.0, 0, 0, Vector2(0.667546, 0.966701), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.86528, 0.0, 1, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_15c7i"]
+curve = SubResource("Curve_dwqlq")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xpeyw"]
+noise_type = 0
+seed = 1
+frequency = 0.0008
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dpmuy"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_xpeyw")
+
+[sub_resource type="Curve" id="Curve_yww54"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.279683, 0.60041), 0.0, 0.0, 0, 0, Vector2(0.385224, 0.740266), 0.0, 0.0, 0, 0, Vector2(0.722955, 0.20082), 0.0, 0.0, 0, 0, Vector2(0.868074, 0.427254), 0.0, 0.0, 0, 0, Vector2(1, 0.05583), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_j75vh"]
+curve = SubResource("Curve_yww54")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rrpoi"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_34fux"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_rrpoi")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ppv7d"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_naet1"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_ppv7d")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6qlrc"]
+noise_type = 0
+frequency = 0.0024
+fractal_octaves = 3
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_shobf"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_6qlrc")
+
+[sub_resource type="Curve" id="Curve_lb1cv"]
+_data = [Vector2(0.195251, 0), 0.0, 0.0, 0, 0, Vector2(0.350923, 0.294057), 0.0, 0.0, 0, 0, Vector2(0.630607, 0.420594), 0.0, 0.0, 0, 0, Vector2(0.781003, 0.629214), 0.0, 0.0, 0, 0, Vector2(1, 0.764045), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_2h37t"]
+curve = SubResource("Curve_lb1cv")
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_pes6j")
+shader_parameter/texture_continentalness = SubResource("NoiseTexture2D_a6gra")
+shader_parameter/texture_erosion = SubResource("NoiseTexture2D_dpmuy")
+shader_parameter/texture_peaks_and_valleys = SubResource("NoiseTexture2D_shobf")
+shader_parameter/texture_heat = SubResource("NoiseTexture2D_34fux")
+shader_parameter/texture_humidity = SubResource("NoiseTexture2D_naet1")
+shader_parameter/texture_continentalness_curve = SubResource("CurveTexture_15c7i")
+shader_parameter/texture_erosion_curve = SubResource("CurveTexture_j75vh")
+shader_parameter/texture_peaks_and_valleys_curve = SubResource("CurveTexture_2h37t")
+shader_parameter/erosion_factor = 0.0
+shader_parameter/peaks_and_valleys_factor = 0.0

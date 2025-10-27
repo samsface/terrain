@@ -2,14 +2,10 @@
 extends Node3D
 
 @export var terrain_profile:TerrainProfile
-@export var map_size := 2048
 @export var player_position_follows_camera:bool
 @export var player_position_follows_camera_y:bool
-@export var road_width := 1.0
 @export var flatten_curve:CurveTexture :
 	set = set_flatten_curve
-@export var max_steepness:float :
-	set = set_max_steepness
 @export var update:bool :
 	set(v):
 		update = false
@@ -21,6 +17,7 @@ extends Node3D
 var path_head_ := Vector2i.ZERO
 var road_center_curve_:Curve3D
 @export var terrain_map:Image
+@export var terrain_map_low_detail:Image
 
 func set_flatten_curve(v) -> void:
 	flatten_curve = v
@@ -30,43 +27,16 @@ func set_flatten_curve(v) -> void:
 	%Line2D.material.set_shader_parameter("flatten_curve", v)
 
 
-func set_max_steepness(v:float) -> void:
-	max_steepness = v
-	if not is_node_ready():
-		return
-
-	generate_terrain()
-	
-
-func bind_terrain_profile_to_terrain_rect() -> void:
-	var m = %Terrain2DBase.material
-	
-	var bind = func(parameter:String, noise, curve):
-		var n := NoiseTexture2D.new()
-		n.width = terrain_profile.size
-		n.height = terrain_profile.size
-		n.noise = noise
-		m.set_shader_parameter(parameter, n)
-		
-		if curve:
-			var c := CurveTexture.new()
-			c.curve = curve
-			m.set_shader_parameter(parameter + "_curve", c)
-	
-	%Terrain2DBase.size = Vector2i.ONE * terrain_profile.size
-	%Terrain2DBase.position = -%Terrain2DBase.size * 0.5
-	bind.call("texture_continentalness", terrain_profile.continentalness, terrain_profile.continentalness_cuve)
-	bind.call("texture_erosion", terrain_profile.erosion, terrain_profile.erosion_curve)
-	bind.call("texture_peaks_and_valleys", terrain_profile.peaks_and_valleys, terrain_profile.peaks_and_valleys_curve)
-	bind.call("texture_heat", terrain_profile.heat, null)
-	bind.call("texture_humidity", terrain_profile.humidity, null)
-	
-	
+func bind_terrain() -> void:
+	%Terrain2D.set_terrain_profile(terrain_profile)
+	%TerrainLowDetail.set_terrain_profile(terrain_profile)
 	$ClipMap.material_override.set_shader_parameter("texture_biome_grass", terrain_profile.grass_biome)
+	RenderingServer.global_shader_parameter_set("texture_terrain", %TerrainViewport.get_texture())
+	RenderingServer.global_shader_parameter_set("texture_terrain_low_detail", %TerrainViewportLowDetail.get_texture())
 
 
 func _ready() -> void:
-	bind_terrain_profile_to_terrain_rect()
+	bind_terrain()
 
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -76,8 +46,6 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		$SubViewportContainer.modulate.a8 = 1
 		
-	RenderingServer.global_shader_parameter_set("texture_terrain", %TerrainViewport.get_texture())
-
 
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -104,17 +72,15 @@ func _process(delta: float) -> void:
 		if intersection:
 			player_position = intersection
 
-	%Terrain2D.position = Vector2(-player_position.x, -player_position.z).floor() + Vector2.ONE * map_size *  0.5
+	%Terrain2D.position = Vector2(player_position.x, player_position.z).floor()
+	%TerrainLowDetail.position = %Terrain2D.position
 	%RoadHeightFactor.position = %Terrain2D.position
-
-	var x = (player_position / 8.0).floor() * 8
 
 	$ClipMap.global_position = player_position.floor()
 	$ClipMap.global_position.y = 0
 
 	RenderingServer.global_shader_parameter_set("player_position", $ClipMap.global_position)
 	#%Grass.global_position = player_position
-
 
 func curve_2d_to_3d(curve:PackedVector2Array) -> Curve3D:
 	var c := Curve3D.new()
@@ -144,6 +110,7 @@ func clear() -> void:
 	path_head_ *= 0.0
 	%RoadHeightFactor.clear_points()
 	%RoadFactor.clear_points()
+	%Terrain2D.clear_all_chunks()
 
 
 func generate_next() -> void:

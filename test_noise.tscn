@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://b843c6idnwy2q"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c3j64"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1svy8"]
+generate_mipmaps = false
+normalize = false
+noise = SubResource("FastNoiseLite_c3j64")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6wxjl"]
+offset = Vector3(512, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ch2ec"]
+generate_mipmaps = false
+normalize = false
+noise = SubResource("FastNoiseLite_6wxjl")
+
+[node name="TestNoise" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(430, 435)
+texture = SubResource("NoiseTexture2D_1svy8")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(942, 435)
+texture = SubResource("NoiseTexture2D_ch2ec")

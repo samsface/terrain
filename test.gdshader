@@ -1,7 +1,8 @@
 shader_type spatial;
 
+#include "terrain.gdshaderinc"
+
 uniform float texture_terrain_size;
-uniform sampler2D texture_height : source_color;
 uniform float texture_height_amplitude;
 uniform sampler2D texture_road_markings : repeat_disable, source_color;
 uniform sampler2D texture_road : source_color, repeat_disable;
@@ -17,11 +18,10 @@ void vertex()
 	float clip_mesh_size = 1024.0;
 
 	vec2 uv = UV;
-	uv += 0.5;
-	uv *= (1.0 / texture_terrain_size) * clip_mesh_size * 0.5;
+	uv *= (1.0 / texture_terrain_size) * clip_mesh_size;
 	uvv = uv;
 
-	float height = texture(texture_height, uv).r;
+	float height = texture(texture_terrain, uv).r;
 	//float height_lod = texture(texture_height, uvv, 10.0).r;
 	//height = mix(height, height_lod, distance(UV, vec2(0.5)));
 
@@ -35,7 +35,7 @@ void vertex()
 
 void fragment()
 {
-	vec3 terrain = texture(texture_height, uvv).rgb;
+	vec3 terrain = texture(texture_terrain, uvv).rgb;
 
 
 	float road_factor = terrain.g;

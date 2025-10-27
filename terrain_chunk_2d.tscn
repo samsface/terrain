@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cbje6lgj3csj6"]
+
+[ext_resource type="Material" uid="uid://cg5yndvlojvqm" path="res://terrain_chunk_material.tres" id="1_8fr8b"]
+
+[node name="Terrain2DBase" type="ColorRect"]
+material = ExtResource("1_8fr8b")
+offset_left = -1024.0
+offset_top = -1024.0
+offset_right = 1024.0
+offset_bottom = 1024.0
