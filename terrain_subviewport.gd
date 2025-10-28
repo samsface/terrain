@@ -8,12 +8,15 @@ signal chunk_texture_done
 @export var position:Vector2 :
 	set(v):
 		position = v
+		if not terrain_profile:
+			return
 		if enable_logging:
 			prints("current_tile", world_to_tile(position))
 		if is_node_ready():
 			$Terrain2D.position = -Vector2i((position.floor() / scale)) + (size / 2)
-			add_tile(world_to_tile(position))
-
+			
+			var tile = world_to_tile(position)
+			add_tile(tile)
 
 @export var scale:int
 
@@ -26,7 +29,11 @@ func set_terrain_profile(v:TerrainProfile) -> void:
 
 
 func world_to_tile(position:Vector2) -> Vector2i:
-	return (position / terrain_profile.size).floor() / scale
+	return (position / terrain_profile.size).floor()
+
+
+func _ready() -> void:
+	render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 
 func add_tile(pos:Vector2i) -> void:
@@ -50,13 +57,14 @@ func add_tile(pos:Vector2i) -> void:
 		n.height = 1
 		n.normalize = false
 		var noise = terrain_profile.get(map_name).duplicate()
-		noise.offset.x = (pos.x * terrain_profile.size) / scale
-		noise.offset.y = (pos.y * terrain_profile.size) / scale
+		noise.offset.x = (pos.x * terrain_profile.size)
+		noise.offset.y = (pos.y * terrain_profile.size)
+		
 		n.noise = noise
 
 		get_tree().process_frame.connect(func(): 
-			n.width = terrain_profile.size / scale
-			n.height = terrain_profile.size / scale
+			n.width = terrain_profile.size
+			n.height = terrain_profile.size
 			n.changed.connect(func(): chunk_texture_done.emit())
 		)
 		

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://m6oubmgtigds"]
+
+[ext_resource type="Shader" uid="uid://dj4vmxdtrp6h1" path="res://clip_map.gdshader" id="1_abxdp"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bl78p"]
+seed = 1
+frequency = 0.0274
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i1fkg"]
+width = 1024
+height = 1024
+seamless = true
+normalize = false
+noise = SubResource("FastNoiseLite_bl78p")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_abxdp")
+shader_parameter/size = 16384.0
+shader_parameter/texture_height = SubResource("NoiseTexture2D_i1fkg")
+shader_parameter/position = Vector2(0, 0)

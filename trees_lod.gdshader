@@ -62,7 +62,7 @@ void vertex()
 
 	vec2 terrain = texture(texture_terrain, pos.xz * (1.0 / 1024.0) + 0.5).rg;
 	pos.y = terrain.r * 255.0;
-	
+
 	float is_water =  1.0 - step(water_level, terrain.r);
 
 	vec3 world_pos = pos + vec3(player_position.x, 0.0, player_position.z);

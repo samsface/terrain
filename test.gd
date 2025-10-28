@@ -32,15 +32,14 @@ func bind_terrain() -> void:
 	%TerrainLowDetail.set_terrain_profile(terrain_profile)
 	$ClipMap.material_override.set_shader_parameter("texture_biome_grass", terrain_profile.grass_biome)
 	RenderingServer.global_shader_parameter_set("texture_terrain", %TerrainViewport.get_texture())
-	RenderingServer.global_shader_parameter_set("texture_terrain_low_detail", %TerrainViewportLowDetail.get_texture())
+	RenderingServer.global_shader_parameter_set("texture_terrain_low_detail", %TerrainLowDetail.get_texture())
 
 
 func _ready() -> void:
 	bind_terrain()
-
 	await get_tree().process_frame
 	await get_tree().process_frame
-	
+	%TerrainViewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	generate_terrain()
 
 	if not Engine.is_editor_hint():

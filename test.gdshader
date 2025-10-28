@@ -13,29 +13,28 @@ uniform sampler2D texture_biome_grass;
 
 varying vec2 uvv;
 
+float in_bounds(vec2 uv) {
+    return step(0.0, uv.x) * step(0.0, uv.y) * step(uv.x, 1.0) * step(uv.y, 1.0);
+}
+
 void vertex()
 {
-	float clip_mesh_size = 1024.0;
+	uvv = UV;
+	uvv -= 0.5;
+	uvv *= 4.0;
+	uvv += 0.5;
 
-	vec2 uv = UV;
-	uv *= (1.0 / texture_terrain_size) * clip_mesh_size;
-	uvv = uv;
+	float height = texture(texture_terrain, uvv).r;
+	float height_low_detail = texture(texture_terrain_low_detail, UV).r;
 
-	float height = texture(texture_terrain, uv).r;
-	//float height_lod = texture(texture_height, uvv, 10.0).r;
-	//height = mix(height, height_lod, distance(UV, vec2(0.5)));
-
-
-	height *= texture_height_amplitude;
-
-	VERTEX.y += height;
+	VERTEX.y += mix(height_low_detail, height, in_bounds(uvv)) * texture_height_amplitude;
 
 	// need to fix normals maybe
 }
 
 void fragment()
 {
-	vec3 terrain = texture(texture_terrain, uvv).rgb;
+	vec3 terrain = texture(texture_terrain_low_detail, UV).rgb;
 
 
 	float road_factor = terrain.g;

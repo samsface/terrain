@@ -1,0 +1,79 @@
+[gd_scene load_steps=5 format=3 uid="uid://byc3mwdt4pl0w"]
+
+[ext_resource type="Script" uid="uid://tqcfyggrii2h" path="res://clip_map.gd" id="1_nt5ia"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_bl78p"]
+subdivide_width = 25
+subdivide_depth = 25
+orientation = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_i1fkg"]
+subdivide_width = 6
+subdivide_depth = 6
+orientation = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_ut1wn"]
+subdivide_width = 11
+subdivide_depth = 6
+orientation = 1
+
+[node name="ClipMap" type="Node3D"]
+script = ExtResource("1_nt5ia")
+grid_size = 26
+
+[node name="A" type="Node3D" parent="."]
+
+[node name="Center" type="MeshInstance3D" parent="A"]
+unique_name_in_owner = true
+mesh = SubResource("QuadMesh_bl78p")
+skeleton = NodePath("../..")
+
+[node name="B" type="Node3D" parent="."]
+
+[node name="Corner" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(0.538462, 0, 0, 0, 1, 0, 0, 0, 0.538462, 0.730769, 0, 0.730769)
+mesh = SubResource("QuadMesh_i1fkg")
+skeleton = NodePath("../..")
+
+[node name="Corner2" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(0.538462, 0, 0, 0, 1, 0, 0, 0, 0.538462, -0.730769, 0, 0.730769)
+mesh = SubResource("QuadMesh_i1fkg")
+skeleton = NodePath("../..")
+
+[node name="Corner3" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(0.538462, 0, 0, 0, 1, 0, 0, 0, 0.538462, 0.730769, 0, -0.730769)
+mesh = SubResource("QuadMesh_i1fkg")
+skeleton = NodePath("../..")
+
+[node name="Corner4" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(0.538462, 0, 0, 0, 1, 0, 0, 0, 0.538462, -0.730769, 0, -0.730769)
+mesh = SubResource("QuadMesh_i1fkg")
+skeleton = NodePath("../..")
+
+[node name="Mid" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(0.923077, 0, 0, 0, 1, 0, 0, 0, 0.538462, 0, 0, 0.730769)
+mesh = SubResource("QuadMesh_ut1wn")
+skeleton = NodePath("../..")
+
+[node name="Mid2" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(0.923077, 0, 0, 0, 1, 0, 0, 0, 0.538462, 0, 0, -0.730769)
+mesh = SubResource("QuadMesh_ut1wn")
+skeleton = NodePath("../..")
+
+[node name="Mid3" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(1.21047e-07, 0, -0.538462, 0, 1, 0, 0.923077, 0, 7.06107e-08, 0.730769, 0, 0)
+mesh = SubResource("QuadMesh_ut1wn")
+skeleton = NodePath("../..")
+
+[node name="Mid4" type="MeshInstance3D" parent="B"]
+unique_name_in_owner = true
+transform = Transform3D(-4.0349e-08, 0, 0.538462, 0, 1, 0, -0.923077, 0, -2.35369e-08, -0.730769, 0, 0)
+mesh = SubResource("QuadMesh_ut1wn")
+skeleton = NodePath("../..")

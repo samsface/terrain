@@ -1,4 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://b843c6idnwy2q"]
+[gd_scene load_steps=8 format=3 uid="uid://b843c6idnwy2q"]
+
+[ext_resource type="Material" uid="uid://cg5yndvlojvqm" path="res://terrain_chunk_material.tres" id="1_1svy8"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_c3j64"]
 
@@ -6,6 +8,15 @@
 generate_mipmaps = false
 normalize = false
 noise = SubResource("FastNoiseLite_c3j64")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1svy8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6wxjl"]
+width = 1024
+height = 1024
+generate_mipmaps = false
+normalize = false
+noise = SubResource("FastNoiseLite_1svy8")
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_6wxjl"]
 offset = Vector3(512, 0, 0)
@@ -20,11 +31,25 @@ noise = SubResource("FastNoiseLite_6wxjl")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
 texture_repeat = 1
-position = Vector2(430, 435)
+position = Vector2(1322, -756)
+scale = Vector2(0.5, 0.5)
 texture = SubResource("NoiseTexture2D_1svy8")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(544, -505)
+texture = SubResource("NoiseTexture2D_6wxjl")
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 texture_filter = 1
 texture_repeat = 1
-position = Vector2(942, 435)
+position = Vector2(814, 392)
 texture = SubResource("NoiseTexture2D_ch2ec")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = ExtResource("1_1svy8")
+offset_left = 2087.0
+offset_top = -9.0
+offset_right = 3111.0
+offset_bottom = 1015.0
