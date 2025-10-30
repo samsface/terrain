@@ -19,15 +19,14 @@ subdivide_depth = 20
 orientation = 1
 
 [node name="ClipMap" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10583.5, 0, -9437.74)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14424.4, 0, 7130.18)
 script = ExtResource("1_ut1wn")
 grid_size = 82
-rings = 14
+rings = 12
 unit = 0.0121951
-follow_camera = true
 
 [node name="A" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00488281, 0, 0.000976563)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000976563, 0, -0.00195313)
 
 [node name="Center" type="MeshInstance3D" parent="A"]
 unique_name_in_owner = true
@@ -36,7 +35,7 @@ mesh = SubResource("QuadMesh_bl78p")
 skeleton = NodePath("../..")
 
 [node name="B" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0078125, 0, -0.0117188)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000976563, 0, -0.00195313)
 
 [node name="Corner" type="MeshInstance3D" parent="B"]
 unique_name_in_owner = true
@@ -95,7 +94,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="1" type="Node3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0078125, 0, -0.0117188)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.0234375, 0, -0.00195313)
 
 [node name="Corner" type="MeshInstance3D" parent="1"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -146,7 +145,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="2" type="Node3D" parent="."]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.0410156, 0, -0.0117188)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -0.0253906, 0, 0.046875)
 
 [node name="Corner" type="MeshInstance3D" parent="2"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -197,7 +196,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="3" type="Node3D" parent="."]
-transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0.0566406, 0, 0.0859375)
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -0.0253906, 0, -0.050293)
 
 [node name="Corner" type="MeshInstance3D" parent="3"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -248,7 +247,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="4" type="Node3D" parent="."]
-transform = Transform3D(16, 0, 0, 0, 16, 0, 0, 0, 16, 0.0566406, 0, 0.0859375)
+transform = Transform3D(16, 0, 0, 0, 16, 0, 0, 0, 16, 0.169922, 0, -0.050293)
 
 [node name="Corner" type="MeshInstance3D" parent="4"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -299,7 +298,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="5" type="Node3D" parent="."]
-transform = Transform3D(32, 0, 0, 0, 32, 0, 0, 0, 32, 0.0566406, 0, 0.0859375)
+transform = Transform3D(32, 0, 0, 0, 32, 0, 0, 0, 32, -0.220703, 0, 0.339844)
 
 [node name="Corner" type="MeshInstance3D" parent="5"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -350,7 +349,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="6" type="Node3D" parent="."]
-transform = Transform3D(64, 0, 0, 0, 64, 0, 0, 0, 64, 0.0566406, 0, 0.0859375)
+transform = Transform3D(64, 0, 0, 0, 64, 0, 0, 0, 64, 0.560547, 0, 0.339844)
 
 [node name="Corner" type="MeshInstance3D" parent="6"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -401,7 +400,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="7" type="Node3D" parent="."]
-transform = Transform3D(128, 0, 0, 0, 128, 0, 0, 0, 128, 0.0566406, 0, 0.0859375)
+transform = Transform3D(128, 0, 0, 0, 128, 0, 0, 0, 128, -1.00098, 0, 0.339844)
 
 [node name="Corner" type="MeshInstance3D" parent="7"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -452,7 +451,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="8" type="Node3D" parent="."]
-transform = Transform3D(256, 0, 0, 0, 256, 0, 0, 0, 256, 0.0566406, 0, -3.03613)
+transform = Transform3D(256, 0, 0, 0, 256, 0, 0, 0, 256, -1.00098, 0, 0.339844)
 
 [node name="Corner" type="MeshInstance3D" parent="8"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -503,7 +502,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="9" type="Node3D" parent="."]
-transform = Transform3D(512, 0, 0, 0, 512, 0, 0, 0, 512, -6.1875, 0, -3.03613)
+transform = Transform3D(512, 0, 0, 0, 512, 0, 0, 0, 512, -1.00098, 0, 0.339844)
 
 [node name="Corner" type="MeshInstance3D" parent="9"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -554,7 +553,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="10" type="Node3D" parent="."]
-transform = Transform3D(1024, 0, 0, 0, 1024, 0, 0, 0, 1024, -6.1875, 0, -3.03613)
+transform = Transform3D(1024, 0, 0, 0, 1024, 0, 0, 0, 1024, 11.4873, 0, -12.1479)
 
 [node name="Corner" type="MeshInstance3D" parent="10"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -605,7 +604,7 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="11" type="Node3D" parent="."]
-transform = Transform3D(2048, 0, 0, 0, 2048, 0, 0, 0, 2048, -6.1875, 0, -3.03613)
+transform = Transform3D(2048, 0, 0, 0, 2048, 0, 0, 0, 2048, 11.4873, 0, 12.8276)
 
 [node name="Corner" type="MeshInstance3D" parent="11"]
 transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
@@ -650,108 +649,6 @@ mesh = SubResource("QuadMesh_ut1wn")
 skeleton = NodePath("../..")
 
 [node name="Mid4" type="MeshInstance3D" parent="11"]
-transform = Transform3D(-4.26453e-08, 0, 0.512195, 0, 1, 0, -0.97561, 0, -2.23888e-08, -0.743902, 0, 0)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="12" type="Node3D" parent="."]
-transform = Transform3D(4096, 0, 0, 0, 4096, 0, 0, 0, 4096, -6.1875, 0, 46.915)
-
-[node name="Corner" type="MeshInstance3D" parent="12"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Corner2" type="MeshInstance3D" parent="12"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, -0.743902, 0, 0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Corner3" type="MeshInstance3D" parent="12"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, -0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Corner4" type="MeshInstance3D" parent="12"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, -0.743902, 0, -0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Mid" type="MeshInstance3D" parent="12"]
-transform = Transform3D(0.97561, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0, 0, 0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="Mid2" type="MeshInstance3D" parent="12"]
-transform = Transform3D(0.97561, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0, 0, -0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="Mid3" type="MeshInstance3D" parent="12"]
-transform = Transform3D(7.36565e-08, 0, -0.512195, 0, 1, 0, 0.97561, 0, 3.86697e-08, 0.743902, 0, 0)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="Mid4" type="MeshInstance3D" parent="12"]
-transform = Transform3D(-4.26453e-08, 0, 0.512195, 0, 1, 0, -0.97561, 0, -2.23888e-08, -0.743902, 0, 0)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="13" type="Node3D" parent="."]
-transform = Transform3D(8192, 0, 0, 0, 8192, 0, 0, 0, 8192, -6.1875, 0, 46.915)
-
-[node name="Corner" type="MeshInstance3D" parent="13"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, 0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Corner2" type="MeshInstance3D" parent="13"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, -0.743902, 0, 0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Corner3" type="MeshInstance3D" parent="13"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0.743902, 0, -0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Corner4" type="MeshInstance3D" parent="13"]
-transform = Transform3D(0.512195, 0, 0, 0, 1, 0, 0, 0, 0.512195, -0.743902, 0, -0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_i1fkg")
-skeleton = NodePath("../..")
-
-[node name="Mid" type="MeshInstance3D" parent="13"]
-transform = Transform3D(0.97561, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0, 0, 0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="Mid2" type="MeshInstance3D" parent="13"]
-transform = Transform3D(0.97561, 0, 0, 0, 1, 0, 0, 0, 0.512195, 0, 0, -0.743902)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="Mid3" type="MeshInstance3D" parent="13"]
-transform = Transform3D(7.36565e-08, 0, -0.512195, 0, 1, 0, 0.97561, 0, 3.86697e-08, 0.743902, 0, 0)
-material_override = ExtResource("2_bl78p")
-mesh = SubResource("QuadMesh_ut1wn")
-skeleton = NodePath("../..")
-
-[node name="Mid4" type="MeshInstance3D" parent="13"]
 transform = Transform3D(-4.26453e-08, 0, 0.512195, 0, 1, 0, -0.97561, 0, -2.23888e-08, -0.743902, 0, 0)
 material_override = ExtResource("2_bl78p")
 mesh = SubResource("QuadMesh_ut1wn")

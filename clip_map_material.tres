@@ -4,7 +4,7 @@
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_bl78p"]
 seed = 1
-frequency = 0.0274
+frequency = 0.0005
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i1fkg"]
 width = 1024
@@ -16,6 +16,6 @@ noise = SubResource("FastNoiseLite_bl78p")
 [resource]
 render_priority = 0
 shader = ExtResource("1_abxdp")
-shader_parameter/size = 16384.0
+shader_parameter/size = 256.0
 shader_parameter/texture_height = SubResource("NoiseTexture2D_i1fkg")
 shader_parameter/position = Vector2(0, 0)

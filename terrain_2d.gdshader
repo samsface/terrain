@@ -43,29 +43,29 @@ float get_biome(vec2 uv)
 {
 	float humidity = texture(texture_humidity, uv).r;
 	float heat = texture(texture_heat, uv).r;
-	
+
 	return 0.0;
 }
 
-void fragment() 
+void fragment()
 {
     float biome = 0.0;
-    
+
     // Sample noise textures
     float continentalness = texture(texture_continentalness, UV).r;
     float continentalness_curve = texture(texture_continentalness_curve, vec2(continentalness)).r;
-    
+
     float peaks_and_valleys = texture(texture_peaks_and_valleys, UV).r;
     float peaks_and_valleys_curve = texture(texture_peaks_and_valleys_curve, vec2(peaks_and_valleys)).r;
-    
+
     float erosion = texture(texture_erosion, UV).r;
     float erosion_curve = texture(texture_erosion_curve, vec2(erosion)).r;
-    
+
     // Blend continentalness with peaks/valleys
     float base_height = mix(continentalness_curve, peaks_and_valleys_curve, continentalness_curve);
-    
+
     // Apply erosion (higher erosion lowers or smooths terrain)
     float height = mix(base_height, base_height * erosion_curve, erosion_curve);
-	
+
     COLOR = vec4(height, 0.0, 0.0, 1.0);
 }

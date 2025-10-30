@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 
 	%Terrain2D.position = Vector2(player_position.x, player_position.z).floor()
 	%TerrainLowDetail.position = %Terrain2D.position
-	%RoadHeightFactor.position = %Terrain2D.position
+	#%RoadHeightFactor.position = %Terrain2D.position
 
 	$ClipMap.global_position = player_position.floor()
 	$ClipMap.global_position.y = 0

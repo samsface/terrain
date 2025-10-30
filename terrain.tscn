@@ -1,0 +1,70 @@
+[gd_scene load_steps=15 format=3 uid="uid://nshf64ciqijw"]
+
+[ext_resource type="PackedScene" uid="uid://b4r0queokoaj2" path="res://cdlod.tscn" id="1_206su"]
+[ext_resource type="Script" uid="uid://7y7dtawe0tkk" path="res://terrain.gd" id="1_n7k1k"]
+[ext_resource type="PackedScene" uid="uid://3avgd0m0xbam" path="res://terrain_map.tscn" id="2_0u6kl"]
+[ext_resource type="Shader" uid="uid://dsjbcdojdqg46" path="res://terrain_material.gdshader" id="2_avahw"]
+
+[sub_resource type="Gradient" id="Gradient_avahw"]
+offsets = PackedFloat32Array(0, 0.6875, 1)
+colors = PackedColorArray(0, 0.372185, 0.0723845, 1, 0.539946, 0.774278, 7.70092e-07, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n7k1k"]
+gradient = SubResource("Gradient_avahw")
+
+[sub_resource type="Gradient" id="Gradient_n7k1k"]
+colors = PackedColorArray(0, 0, 0, 1, 0.695503, 0.695503, 0.695503, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_n7k1k"]
+frequency = 0.0044
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iqhxt"]
+width = 2048
+height = 2048
+normalize = false
+color_ramp = SubResource("Gradient_n7k1k")
+noise = SubResource("FastNoiseLite_n7k1k")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_n7k1k"]
+viewport_path = NodePath("SubViewportContainer2/TerrainLowDetail")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_iqhxt"]
+viewport_path = NodePath("SubViewportContainer/TerrainViewport/SubViewportContainer/Terrain2D")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e1kr5"]
+render_priority = 0
+shader = ExtResource("2_avahw")
+shader_parameter/texture_terrain = SubResource("NoiseTexture2D_iqhxt")
+shader_parameter/texture_terrains = Array[Texture2D]([SubResource("ViewportTexture_n7k1k"), SubResource("ViewportTexture_iqhxt")])
+shader_parameter/size = 0.0
+shader_parameter/test = 0.0
+shader_parameter/grid_size = 0.0
+shader_parameter/height_amplitude = 1024.0
+shader_parameter/texture_palette = SubResource("GradientTexture1D_n7k1k")
+shader_parameter/lod_distances = Array[float]([7117.35, 7117.35, 3558.67, 2372.3, 1779.34, 1423.12, 1185.94, 1016.52, 889.669, 790.623, 711.561])
+
+[sub_resource type="BoxMesh" id="BoxMesh_avahw"]
+size = Vector3(50, 1000, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n7k1k"]
+
+[node name="Terrain" type="Node3D"]
+script = ExtResource("1_n7k1k")
+
+[node name="TerrainMesh" parent="." instance=ExtResource("1_206su")]
+grid_size = 16
+depth = 8
+lod_factor = 16
+material = SubResource("ShaderMaterial_e1kr5")
+metadata/_edit_lock_ = true
+
+[node name="TerrainMap" parent="." instance=ExtResource("2_0u6kl")]
+pos = Vector2(512, 512)
+
+[node name="Reference" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 505.821, 0)
+mesh = SubResource("BoxMesh_avahw")
+
+[node name="Reference2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5178, 11.8476, -54.0026)
+mesh = SubResource("BoxMesh_n7k1k")

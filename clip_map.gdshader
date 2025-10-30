@@ -14,7 +14,7 @@ void vertex()
 	float h = texture(texture_height, uvv).r;
 	
 	
-	VERTEX.y += h * 255.0	;
+	VERTEX.y += h * 255.0;
 }
 
 void fragment() 
@@ -22,7 +22,3 @@ void fragment()
 	ALBEDO = texture(texture_height, uvv).rgb;
 }
 
-//void light() {
-//	// Called for every pixel for every light affecting the material.
-//	// Uncomment to replace the default light processing function with this one.
-//}

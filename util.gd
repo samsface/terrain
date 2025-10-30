@@ -75,3 +75,12 @@ static func simplify_curve(curve: Curve3D, tolerance: float = 0.0005) -> Curve3D
 	new_curve.add_point(points[-1])
 	
 	return new_curve
+
+
+static func disable_node_notifications(node: Node) -> void:
+	# Disable all per-frame processing
+	node.set_process(false)
+	node.set_physics_process(false)
+	node.set_process_input(false)
+	node.set_process_unhandled_input(false)
+	node.set_process_unhandled_key_input(false)
