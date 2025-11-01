@@ -9,6 +9,7 @@ frequency = 0.0007
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a6gra"]
 width = 2048
 height = 2048
+normalize = false
 noise = SubResource("FastNoiseLite_4uo0j")
 
 [sub_resource type="Curve" id="Curve_dwqlq"]

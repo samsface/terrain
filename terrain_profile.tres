@@ -1,19 +1,10 @@
-[gd_resource type="Resource" script_class="TerrainProfile" load_steps=12 format=3 uid="uid://whg4fd41dme"]
+[gd_resource type="Resource" script_class="TerrainProfile" load_steps=9 format=3 uid="uid://whg4fd41dme"]
 
 [ext_resource type="Script" uid="uid://btwl2018xkeo3" path="res://terrain_profile.gd" id="1_b34qk"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_uty7l"]
-seed = 3
-frequency = 0.0007
-
 [sub_resource type="Curve" id="Curve_b0q6j"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.253298, 0), 0.0, 0.0, 0, 0, Vector2(0.343008, 0.480533), 0.0, 0.0, 0, 0, Vector2(0.532982, 0.507172), 0.0, 0.0, 0, 0, Vector2(0.667546, 0.966701), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.100161, 0.0, 1, 0]
-point_count = 6
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_45l4g"]
-noise_type = 0
-seed = 1
-frequency = 0.0008
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0841751, 0), 0.0, 0.0, 0, 0, Vector2(0.340067, 0), 0.0, 0.0, 0, 0, Vector2(0.602694, 0.439041), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4119, 0.0, 1, 0]
+point_count = 5
 
 [sub_resource type="Curve" id="Curve_mhym6"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.279683, 0.60041), 0.0, 0.0, 0, 0, Vector2(0.385224, 0.740266), 0.0, 0.0, 0, 0, Vector2(0.722955, 0.20082), 0.0, 0.0, 0, 0, Vector2(0.868074, 0.427254), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -25,16 +16,13 @@ colors = PackedColorArray(0.550532, 0.356163, 0.128049, 1, 0.304972, 0.420156, 0
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_a3se8"]
 gradient = SubResource("Gradient_mhym6")
+use_hdr = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_b0q6j"]
+frequency = 2.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_mhym6"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_a3se8"]
-noise_type = 0
-frequency = 0.0024
-fractal_octaves = 3
-cellular_distance_function = 1
+frequency = 2.0
 
 [sub_resource type="Curve" id="Curve_uty7l"]
 _data = [Vector2(0.195251, 0), 0.0, 0.0, 0, 0, Vector2(0.350923, 0.294057), 0.0, 0.0, 0, 0, Vector2(0.630607, 0.420594), 0.0, 0.0, 0, 0, Vector2(0.781003, 0.629214), 0.0, 0.0, 0, 0, Vector2(1, 0.764045), 0.0, 0.0, 0, 0]
@@ -43,13 +31,20 @@ point_count = 5
 [resource]
 script = ExtResource("1_b34qk")
 size = 1024
-continentalness = SubResource("FastNoiseLite_uty7l")
+height = 0
+frequency_scale = 2.0
+continentalness_frequency = 1.0
+continentalness_octaves = 5.0
 continentalness_curve = SubResource("Curve_b0q6j")
-erosion = SubResource("FastNoiseLite_45l4g")
+erosion_frequency = 1.0
+erosion_octaves = 3.0
 erosion_curve = SubResource("Curve_mhym6")
-peaks_and_valleys = SubResource("FastNoiseLite_a3se8")
+peaks_and_valleys_frequency = 1.0
+peaks_and_valleys_octaves = 5.0
 peaks_and_valleys_curve = SubResource("Curve_uty7l")
+heat_frequency = 1.0
 heat = SubResource("FastNoiseLite_b0q6j")
+humidity_frequency = 1.0
 humidity = SubResource("FastNoiseLite_mhym6")
 grass_biome = SubResource("GradientTexture1D_a3se8")
 metadata/_custom_type_script = "uid://btwl2018xkeo3"

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://dt4x8c7l4hl56"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i556v"]
+custom_aabb = AABB(0, 0, 0, 500, 500, 500)
+
+[node name="13" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_i556v")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="MeshInstance3D"]
+aabb = AABB(0, 0, 0, 2, 2, 2)

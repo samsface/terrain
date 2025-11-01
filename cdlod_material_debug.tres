@@ -2,21 +2,17 @@
 
 [ext_resource type="Shader" uid="uid://cv6cwdryg58i1" path="res://cdlod_debug.gdshader" id="1_e1ge8"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_6l4to"]
-frequency = 0.0044
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e1ge8"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5yoa4"]
-width = 2048
-height = 2048
-normalize = false
-noise = SubResource("FastNoiseLite_6l4to")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_l1013"]
+noise = SubResource("FastNoiseLite_e1ge8")
 
 [resource]
 render_priority = 0
 shader = ExtResource("1_e1ge8")
-shader_parameter/texture_terrain = SubResource("NoiseTexture2D_5yoa4")
+shader_parameter/texture_terrain = SubResource("NoiseTexture2D_l1013")
 shader_parameter/size = 0.0
 shader_parameter/test = 0.0
 shader_parameter/grid_size = 0.0
-shader_parameter/height_amplitude = 1024.0
-shader_parameter/lod_distances = Array[float]([14234.7, 14234.7, 7117.35, 4744.61, 3558.67, 2846.24, 2371.87, 2033.03, 1779.34, 1581.25, 1423.12])
+shader_parameter/height_amplitude = 1000.0
+shader_parameter/lod_distances = Array[float]([7117.35, 7117.35, 3558.67, 2372.3, 1779.34, 1423.12, 1185.94, 1016.52, 889.669, 790.623, 711.561])

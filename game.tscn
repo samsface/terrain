@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://b06hs15gvbh74"]
+
+[ext_resource type="PackedScene" uid="uid://nshf64ciqijw" path="res://terrain.tscn" id="1_80nbo"]
+
+[node name="Game" type="SubViewportContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+use_hdr_2d = true
+size = Vector2i(1680, 1050)
+render_target_update_mode = 4
+
+[node name="Terrain" parent="SubViewport" instance=ExtResource("1_80nbo")]

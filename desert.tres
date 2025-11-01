@@ -1,9 +1,4 @@
-[gd_resource type="Environment" load_steps=5 format=3 uid="uid://n6mbewvfgnw8"]
-
-[sub_resource type="Gradient" id="Gradient_b0q6j"]
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_mhym6"]
-gradient = SubResource("Gradient_b0q6j")
+[gd_resource type="Environment" load_steps=3 format=3 uid="uid://n6mbewvfgnw8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0m0f1"]
 sky_top_color = Color(0.236094, 0.472811, 0.639858, 1)
@@ -22,7 +17,6 @@ glow_enabled = true
 fog_enabled = true
 fog_mode = 1
 fog_density = 1.0
+fog_sky_affect = 0.0
 fog_depth_begin = 0.0
-fog_depth_end = 16000.0
-adjustment_enabled = true
-adjustment_color_correction = SubResource("GradientTexture1D_mhym6")
+fog_depth_end = 32000.0

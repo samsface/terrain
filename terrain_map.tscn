@@ -1,10 +1,48 @@
-[gd_scene load_steps=14 format=3 uid="uid://3avgd0m0xbam"]
+[gd_scene load_steps=23 format=3 uid="uid://3avgd0m0xbam"]
 
 [ext_resource type="Script" uid="uid://badlxs8066nmo" path="res://terrain_map.gd" id="1_13o0l"]
-[ext_resource type="Script" uid="uid://bygqnx3fjcssl" path="res://terrain_subviewport.gd" id="2_pfat0"]
+[ext_resource type="Script" uid="uid://i452wem8adnq" path="res://terrain_lowest_detail.gd" id="2_qa5pn"]
 [ext_resource type="Resource" uid="uid://whg4fd41dme" path="res://terrain_profile.tres" id="3_13o0l"]
 [ext_resource type="Shader" uid="uid://577pgwfjemwt" path="res://path.gdshader" id="4_yoau8"]
 [ext_resource type="Script" uid="uid://cuplgpgp5vfpm" path="res://line_2d.gd" id="5_41l27"]
+[ext_resource type="Shader" uid="uid://c6p5ae7i6hr1d" path="res://terrain_2d.gdshader" id="5_inc8h"]
+[ext_resource type="Script" uid="uid://crtmio6h8xjfr" path="res://terrain_view.gd" id="7_inc8h"]
+
+[sub_resource type="Curve" id="Curve_b0q6j"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0841751, 0), 0.0, 0.0, 0, 0, Vector2(0.117845, 0), 0.0, 0.0, 0, 0, Vector2(0.414141, 0.363577), 0.0, 0.0, 0, 0, Vector2(0.602694, 0.439041), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4119, 0.0, 1, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_inc8h"]
+curve = SubResource("Curve_b0q6j")
+
+[sub_resource type="Curve" id="Curve_mhym6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.279683, 0.60041), 0.0, 0.0, 0, 0, Vector2(0.385224, 0.740266), 0.0, 0.0, 0, 0, Vector2(0.722955, 0.20082), 0.0, 0.0, 0, 0, Vector2(0.868074, 0.427254), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_qa5pn"]
+curve = SubResource("Curve_mhym6")
+
+[sub_resource type="Curve" id="Curve_uty7l"]
+_data = [Vector2(0.195251, 0), 0.0, 0.0, 0, 0, Vector2(0.350923, 0.294057), 0.0, 0.0, 0, 0, Vector2(0.630607, 0.420594), 0.0, 0.0, 0, 0, Vector2(0.781003, 0.629214), 0.0, 0.0, 0, 0, Vector2(1, 0.764045), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_8xovd"]
+curve = SubResource("Curve_uty7l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mcddh"]
+shader = ExtResource("5_inc8h")
+shader_parameter/frequency_scale = 2.0
+shader_parameter/continentalness_frequency = 1.0
+shader_parameter/continentalness_octaves = 0
+shader_parameter/texture_continentalness_curve = SubResource("CurveTexture_inc8h")
+shader_parameter/peaks_and_valleys_frequency = 1.0
+shader_parameter/peaks_and_valleys_octaves = 0
+shader_parameter/texture_peaks_and_valleys_curve = SubResource("CurveTexture_8xovd")
+shader_parameter/erosion_frequency = 1.0
+shader_parameter/erosion_octaves = 0
+shader_parameter/texture_erosion_curve = SubResource("CurveTexture_qa5pn")
+shader_parameter/erosion_factor = 0.0
+shader_parameter/peaks_and_valleys_factor = 0.0
 
 [sub_resource type="Curve" id="Curve_5tkv4"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.262548, 0), 0.0, 0.0, 0, 0, Vector2(0.75033, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -13,21 +51,21 @@ point_count = 4
 [sub_resource type="CurveTexture" id="CurveTexture_0m0f1"]
 curve = SubResource("Curve_5tkv4")
 
-[sub_resource type="Image" id="Image_dl4jq"]
+[sub_resource type="Image" id="Image_inc8h"]
 data = {
-"data": PackedByteArray(8, 0, 8, 0, 8, 0, 9, 0, 18, 0, 27, 0, 36, 0, 46, 0, 55, 0, 64, 0, 71, 0, 76, 0, 81, 0, 86, 0, 91, 0, 96, 0, 101, 0, 100, 0, 97, 0, 95, 0, 92, 0, 90, 0, 88, 0, 86, 0, 86, 0, 87, 0, 88, 0, 89, 0, 89, 0, 90, 0, 90, 0, 89, 0, 88, 0, 86, 0, 85, 0, 84, 0, 83, 0, 82, 0, 82, 0, 82, 0, 81, 0, 81, 0, 81, 0, 80, 0, 78, 0, 76, 0, 74, 0, 72, 0, 70, 0, 68, 0, 65, 0, 63, 0, 61, 0, 59, 0, 57, 0, 55, 0, 53, 0, 46, 0, 38, 0, 30, 0, 22, 0, 14, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"data": PackedByteArray(82, 0, 82, 0, 82, 0, 82, 0, 82, 0, 82, 0, 82, 0, 82, 0, 82, 0, 82, 0, 82, 0, 80, 0, 78, 0, 76, 0, 74, 0, 72, 0, 70, 0, 69, 0, 69, 0, 69, 0, 68, 0, 68, 0, 68, 0, 68, 0, 68, 0, 69, 0, 69, 0, 70, 0, 71, 0, 71, 0, 71, 0, 71, 0, 71, 0, 70, 0, 70, 0, 70, 0, 70, 0, 71, 0, 74, 0, 76, 0, 78, 0, 80, 0, 83, 0, 84, 0, 84, 0, 84, 0, 83, 0, 83, 0, 82, 0, 82, 0, 81, 0, 80, 0, 80, 0, 79, 0, 78, 0, 77, 0, 77, 0, 77, 0, 77, 0, 78, 0, 78, 0, 79, 0, 79, 0, 80, 0, 80, 0, 80, 0, 81, 0, 81, 0, 82, 0, 82, 0, 85, 0, 89, 0, 94, 0, 98, 0, 103, 0, 107, 0, 112, 0, 114, 0, 117, 0, 119, 0, 121, 0, 123, 0, 126, 0, 127, 0, 127, 0, 127, 0, 127, 0, 127, 0, 127, 0, 127, 0, 125, 0, 123, 0, 121, 0, 119, 0, 117, 0, 115, 0, 113, 0, 113, 0, 113, 0, 113, 0),
 "format": "RedGreen",
 "height": 1,
 "mipmaps": false,
 "width": 100
 }
 
-[sub_resource type="ImageTexture" id="ImageTexture_uty7l"]
-image = SubResource("Image_dl4jq")
+[sub_resource type="ImageTexture" id="ImageTexture_qa5pn"]
+image = SubResource("Image_inc8h")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g14j6"]
 shader = ExtResource("4_yoau8")
-shader_parameter/texture_height = SubResource("ImageTexture_uty7l")
+shader_parameter/texture_height = SubResource("ImageTexture_qa5pn")
 shader_parameter/flatten_curve = SubResource("CurveTexture_0m0f1")
 
 [sub_resource type="Curve" id="Curve_vbegm"]
@@ -52,105 +90,68 @@ void fragment()
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_00tp4"]
 shader = SubResource("Shader_ykrsh")
 
-[node name="TerrainMap" type="Node"]
+[node name="TerrainMap" type="Node2D"]
+visibility_layer = 2
 script = ExtResource("1_13o0l")
+terrain_profile = ExtResource("3_13o0l")
 metadata/_edit_lock_ = true
 
-[node name="SubViewportContainer2" type="SubViewportContainer" parent="."]
-offset_right = 1024.0
-offset_bottom = 1024.0
-
-[node name="TerrainLowDetail" type="SubViewport" parent="SubViewportContainer2"]
-unique_name_in_owner = true
-disable_3d = true
-handle_input_locally = false
-snap_2d_transforms_to_pixel = true
-snap_2d_vertices_to_pixel = true
-size = Vector2i(1024, 1024)
-render_target_update_mode = 4
-script = ExtResource("2_pfat0")
-enable_logging = true
-show_tiles_in_editor_scene_tree = true
-scale = 4
-terrain_profile = ExtResource("3_13o0l")
-
-[node name="Black" type="ColorRect" parent="SubViewportContainer2/TerrainLowDetail"]
+[node name="Terrain" type="ColorRect" parent="."]
+visibility_layer = 2
+material = SubResource("ShaderMaterial_mcddh")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 16384.0
+offset_bottom = 16384.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
-metadata/_edit_lock_ = true
-
-[node name="Terrain2D" type="Node2D" parent="SubViewportContainer2/TerrainLowDetail"]
-position = Vector2(512, 512)
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
-custom_minimum_size = Vector2(1024, 1024)
-offset_left = 1024.0
-offset_right = 2048.0
-offset_bottom = 1024.0
-stretch = true
-
-[node name="TerrainViewport" type="SubViewport" parent="SubViewportContainer"]
-unique_name_in_owner = true
-disable_3d = true
-handle_input_locally = false
-snap_2d_transforms_to_pixel = true
-snap_2d_vertices_to_pixel = true
-size = Vector2i(1024, 1024)
-render_target_update_mode = 4
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="SubViewportContainer/TerrainViewport"]
-custom_minimum_size = Vector2(1024, 1024)
-offset_right = 1024.0
-offset_bottom = 1024.0
-stretch = true
-metadata/_edit_lock_ = true
-
-[node name="Terrain2D" type="SubViewport" parent="SubViewportContainer/TerrainViewport/SubViewportContainer"]
-unique_name_in_owner = true
-disable_3d = true
-handle_input_locally = false
-snap_2d_transforms_to_pixel = true
-snap_2d_vertices_to_pixel = true
-size = Vector2i(1024, 1024)
-render_target_update_mode = 4
-script = ExtResource("2_pfat0")
-show_tiles_in_editor_scene_tree = true
-scale = 1
+script = ExtResource("2_qa5pn")
 terrain_profile = ExtResource("3_13o0l")
 
-[node name="Black" type="ColorRect" parent="SubViewportContainer/TerrainViewport/SubViewportContainer/Terrain2D"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-metadata/_edit_lock_ = true
-
-[node name="Terrain2D" type="Node2D" parent="SubViewportContainer/TerrainViewport/SubViewportContainer/Terrain2D"]
-position = Vector2(512, 512)
-
-[node name="RoadHeightFactor" type="Line2D" parent="SubViewportContainer/TerrainViewport"]
+[node name="RoadHeightFactor" type="Line2D" parent="."]
 unique_name_in_owner = true
 visibility_layer = 2
 material = SubResource("ShaderMaterial_g14j6")
+points = PackedVector2Array(2256, 3088, 2256, 3088, 2304, 3200, 2352, 3312, 2400, 3424, 2400, 3552, 2400, 3680, 2464, 3776, 2576, 3840, 2688, 3840, 2816, 3808, 2944, 3808, 3072, 3792, 3184, 3792, 3312, 3776, 3440, 3792, 3552, 3840, 3648, 3920, 3744, 4000, 3840, 4080, 3936, 4176, 4000, 4272, 4032, 4400, 4080, 4512, 4160, 4608, 4256, 4688, 4384, 4704, 4496, 4704, 4608, 4640, 4704, 4576, 4832, 4576, 4912, 4672, 4960, 4784, 5008, 4896, 5024, 5024, 5072, 5136, 5168, 5216, 5280, 5280, 5392, 5296, 5520, 5280, 5632, 5232, 5712, 5136, 5824, 5088, 5952, 5088, 6080, 5088, 6208, 5104, 6336, 5088, 6448, 5088, 6576, 5056, 6672, 4992, 6752, 4880, 6784, 4768, 6816, 4640, 6848, 4528, 6864, 4400, 6960, 4320, 7088, 4288, 7200, 4288, 7328, 4304, 7456, 4336, 7552, 4384, 7648, 4480, 7760, 4544, 7872, 4576, 8000, 4624, 8096, 4704, 8160, 4800, 8224, 4912, 8304, 5008, 8400, 5072, 8480, 5168, 8512, 5296, 8496, 5424, 8480, 5552, 8480, 5664, 8496, 5792, 8544, 5920, 8624, 6000, 8736, 6064, 8864, 6064, 8976, 6048, 9104, 6064, 9232, 6064, 9360, 6064, 9488, 6064, 9616, 6064, 9728, 6064, 9856, 6064, 9984, 6064, 10112, 6048, 10240, 6048, 10352, 6032, 10480, 6000, 10592, 5936, 10688, 5856, 10784, 5792, 10912, 5744, 11008, 5680, 11040, 5552, 11040, 5440, 11024, 5312, 10992, 5200)
+width = 128.0
+width_curve = SubResource("Curve_vbegm")
+texture_mode = 2
+joint_mode = 1
+script = ExtResource("5_41l27")
+
+[node name="RoadFactor" type="Line2D" parent="RoadHeightFactor"]
+unique_name_in_owner = true
+visibility_layer = 2
+material = SubResource("ShaderMaterial_00tp4")
+points = PackedVector2Array(2256, 3088, 2256, 3088, 2304, 3200, 2352, 3312, 2400, 3424, 2400, 3552, 2400, 3680, 2464, 3776, 2576, 3840, 2688, 3840, 2816, 3808, 2944, 3808, 3072, 3792, 3184, 3792, 3312, 3776, 3440, 3792, 3552, 3840, 3648, 3920, 3744, 4000, 3840, 4080, 3936, 4176, 4000, 4272, 4032, 4400, 4080, 4512, 4160, 4608, 4256, 4688, 4384, 4704, 4496, 4704, 4608, 4640, 4704, 4576, 4832, 4576, 4912, 4672, 4960, 4784, 5008, 4896, 5024, 5024, 5072, 5136, 5168, 5216, 5280, 5280, 5392, 5296, 5520, 5280, 5632, 5232, 5712, 5136, 5824, 5088, 5952, 5088, 6080, 5088, 6208, 5104, 6336, 5088, 6448, 5088, 6576, 5056, 6672, 4992, 6752, 4880, 6784, 4768, 6816, 4640, 6848, 4528, 6864, 4400, 6960, 4320, 7088, 4288, 7200, 4288, 7328, 4304, 7456, 4336, 7552, 4384, 7648, 4480, 7760, 4544, 7872, 4576, 8000, 4624, 8096, 4704, 8160, 4800, 8224, 4912, 8304, 5008, 8400, 5072, 8480, 5168, 8512, 5296, 8496, 5424, 8480, 5552, 8480, 5664, 8496, 5792, 8544, 5920, 8624, 6000, 8736, 6064, 8864, 6064, 8976, 6048, 9104, 6064, 9232, 6064, 9360, 6064, 9488, 6064, 9616, 6064, 9728, 6064, 9856, 6064, 9984, 6064, 10112, 6048, 10240, 6048, 10352, 6032, 10480, 6000, 10592, 5936, 10688, 5856, 10784, 5792, 10912, 5744, 11008, 5680, 11040, 5552, 11040, 5440, 11024, 5312, 10992, 5200)
 width = 64.0
 width_curve = SubResource("Curve_vbegm")
 texture_mode = 2
 joint_mode = 1
-script = ExtResource("5_41l27")
 metadata/_edit_lock_ = true
 
-[node name="RoadFactor" type="Line2D" parent="SubViewportContainer/TerrainViewport/RoadHeightFactor"]
-unique_name_in_owner = true
-material = SubResource("ShaderMaterial_00tp4")
-width = 16.0
-width_curve = SubResource("Curve_vbegm")
-texture_mode = 2
-joint_mode = 1
-script = ExtResource("5_41l27")
-metadata/_edit_lock_ = true
+[node name="SubViewport" type="SubViewport" parent="."]
+use_debanding = true
+use_hdr_2d = true
+canvas_cull_mask = 4293918722
+size = Vector2i(1024, 1024)
+render_target_update_mode = 4
+script = ExtResource("7_inc8h")
+zoom = 0.0625
+
+[node name="SubViewport2" type="SubViewport" parent="."]
+msaa_2d = 3
+use_debanding = true
+use_hdr_2d = true
+canvas_cull_mask = 4293918722
+size = Vector2i(1024, 1024)
+render_target_update_mode = 4
+script = ExtResource("7_inc8h")
+zoom = 1.0
+
+[node name="TestRoadMarkerA" type="Marker2D" parent="."]
+position = Vector2(2267, 3098)
+
+[node name="TestRoadMarkerB" type="Marker2D" parent="."]
+position = Vector2(10975, 5200)

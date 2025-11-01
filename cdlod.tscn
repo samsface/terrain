@@ -1,25 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://b4r0queokoaj2"]
+[gd_scene load_steps=3 format=3 uid="uid://b4r0queokoaj2"]
 
 [ext_resource type="Script" uid="uid://83jw7isw1djw" path="res://cdlod.gd" id="1_m3lx3"]
 [ext_resource type="Material" uid="uid://04jlk6ilu7tg" path="res://cdlod_material_debug.tres" id="2_sd1ne"]
-[ext_resource type="Script" uid="uid://sccv0y4maone" path="res://quad_tree_node.gd" id="2_xqfjw"]
-
-[sub_resource type="QuadMesh" id="QuadMesh_0h1e8"]
-material = ExtResource("2_sd1ne")
-size = Vector2(16384, 16384)
-subdivide_width = 31
-subdivide_depth = 31
-orientation = 1
 
 [node name="Cdlod" type="Node3D"]
 script = ExtResource("1_m3lx3")
 size = 16384
-grid_size = 32
-depth = 6
-lod_distance = Array[float]([14234.7, 14234.7, 7117.35, 4744.61, 3558.67, 2846.24, 2371.87, 2033.03, 1779.34, 1581.25, 1423.12])
+depth = 8
+lod_factor = 16
+lod_distance = Array[float]([7117.35, 7117.35, 3558.67, 2372.3, 1779.34, 1423.12, 1185.94, 1016.52, 889.669, 790.623, 711.561])
 material = ExtResource("2_sd1ne")
-
-[node name="Root" type="MeshInstance3D" parent="."]
-visible = false
-mesh = SubResource("QuadMesh_0h1e8")
-script = ExtResource("2_xqfjw")

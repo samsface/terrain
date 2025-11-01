@@ -1,25 +1,25 @@
 @tool
-extends SubViewport
+extends Node2D
 
 signal chunk_texture_done
 
+@export var size:Vector2i
 @export var enable_logging:bool
 @export var show_tiles_in_editor_scene_tree:bool
 
-@export var position:Vector2 :
+@export var pos:Vector2 :
 	set(v):
-		position = v
+		pos = v
 		if not terrain_profile:
 			return
 		if enable_logging:
-			prints("current_tile", world_to_tile(position))
+			prints("current_tile", world_to_tile(pos))
 		if is_node_ready():
-			$Terrain2D.position = -Vector2i((position.floor() / scale)) + (size / 2)
-			
-			var tile = world_to_tile(position)
+			$Terrain2D.position = -Vector2i((pos.floor() / detail)) + (size / 2)
+			var tile = world_to_tile(pos)
 			add_tile(tile)
 
-@export var scale:int
+@export var detail:int
 
 @export var terrain_profile:TerrainProfile
 var chunks_:Dictionary[Vector2i, ColorRect]
@@ -34,8 +34,6 @@ func world_to_tile(position:Vector2) -> Vector2i:
 
 
 func _ready() -> void:
-	render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	
 	for node in $Terrain2D.get_children():
 		node.queue_free()
 		node.get_parent().remove_child(node)

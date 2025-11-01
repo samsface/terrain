@@ -7,8 +7,6 @@ uniform float test;
 uniform float grid_size;
 uniform float height_amplitude;
 
-instance uniform int lod_level;
-
 uniform float[16] lod_distances;
 
 varying vec2 uvv;
@@ -25,6 +23,8 @@ vec3 random_color(vec2 seed)
 
 void vertex()
 {
+	int lod_level = 0;
+	
 	float grid_size_ = (size / (float(lod_level + 1))) / grid_size;
 
 	vec3 current_vertex = VERTEX;
